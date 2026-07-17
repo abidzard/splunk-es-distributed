@@ -1,0 +1,4 @@
+[inputs/monitor%3A%2F%2F%2Fvar%2Flib%2Fmysql%2Fdata%2Fsolaris%2A_audit.json]
+owner = admin
+version = 7.3.4
+modtime = 1584970946.624621000

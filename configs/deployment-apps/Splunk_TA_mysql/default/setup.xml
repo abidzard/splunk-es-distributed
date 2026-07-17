@@ -1,0 +1,133 @@
+<setup>
+    <block title="Global Settings" endpoint="mysql_input_setup/mysql_global_settings" entity="mysql_global_settings">
+        <input field="index">
+            <label>Index</label>
+            <type>text</type>
+        </input>
+        <input field="log_level">
+            <label>Log level</label>
+            <type>text</type>
+        </input>
+    </block>
+    <block title="Data Collection Settings" endpoint="mysql_input_setup/mysql_data_collection_settings" entity="mysql_data_collection_settings">
+        <input field="mysql_local_data_collection_enabled" old_style_disable="true">
+            <label>Local data collection settings</label>
+            <type>bool</type>
+        </input>
+        <input field="hostname">
+            <label>MySQL database host*. For example, 127.0.0.1</label>
+            <type>text</type>
+        </input>
+        <input field="port">
+            <label>MySQL database listening port*. For example, 3306</label>
+            <type>integer</type>
+        </input>
+        <input field="username">
+            <label>MySQL database user*</label>
+            <type>text</type>
+        </input>
+        <input field="password">
+            <label>MySQL database password*</label>
+            <type>password</type>
+        </input>
+        <input field="mysql_file_monitor_enabled" old_style_disable="true">
+            <label>Enable data collection from MySQL log files. Checkbox will be unchecked after input has been successfully created</label>
+            <type>bool</type>
+        </input>
+        <input field="mysql_binlog_start_date" old_style_disable="true">
+            <label>Start date/time (in local time) of bin log in "%Y-%m-%d %M:%H:%S" format. For example, "2015-01-25 12:34:56"</label>
+            <type>text</type>
+        </input>
+    </block>
+    <block title="Splunk DB Connect Settings" endpoint="mysql_input_setup/mysql_dbx_settings" entity="mysql_dbx_settings">
+        <input field="mysql_dbx_enabled" old_style_disable="true">
+            <label>Enable DB Connect data inputs for MySQL</label>
+            <type>bool</type>
+        </input>
+        <input field="mysql_db_creds" old_style_disable="true">
+            <label style="pre">Generate Splunk DB Connect data inputs for MySQL databases. DB Connect must be installed</label>
+            <type>text</type>
+        </input>
+        <text>
+            <![CDATA[ <script type="text/javascript">
+            $(function() {
+                $(document).ready(function() {
+                    // Global settings
+                    // log level dropdown
+                    var setup_logging_level = function (loglevel_dp_id, loglevels, loglevel_dropdown) {
+                        var loglevel = $(loglevel_dp_id);
+                        var current_level = loglevel.val();
+                        var index = loglevels.indexOf(current_level);
+                        if (index > -1) {
+                            loglevels.splice(index, 1);
+                        }
+
+                        var options = '<option selected="selected" value="' + current_level + '">' + current_level + '</option>';
+                        for (var i = 0; i < loglevels.length; i++) {
+                            options += '<option value="' + loglevels[i] + '">' + loglevels[i] + '</option>';
+                        }
+
+                        loglevel.parent().after('<br/><select id="' + loglevel_dropdown + '">' + options + '</select>');
+                        loglevel.parent().hide();
+                        $("#" + loglevel_dropdown).on("change", function() {
+                           var new_select = $("#" + loglevel_dropdown);
+                           var loglevel = $(loglevel_dp_id);
+                           loglevel.val(new_select.val());
+                        });
+                    };
+
+                    var loglevel_id = "#\\/mysql_input_setup\\/mysql_global_settings\\/mysql_global_settings\\/log_level_id";
+                    var loglevels = ["DEBUG", "INFO", "ERROR"];
+                    setup_logging_level(loglevel_id, loglevels, "loglevel_dropdown");
+
+                    // Data collection settings
+                    var show_hide = function(check_box_id, box_names, path) {
+                        var checked = $(check_box_id)[0].checked;
+                        for (var i = 0; i < box_names.length; i++) {
+                            var box = $("#item-\\/mysql_input_setup\\/" + path + "\\/" + path + "\\/" + box_names[i]);
+                            if (checked) {
+                                box.show();
+                            } else {
+                                box.hide();
+                                $("#\\/mysql_input_setup\\/" + path + "\\/" + path + "\\/" + box_names[i] + "_id").clearInputs();
+                            }
+                        }
+                    };
+
+                    var data_collection_show_hide = function() {
+                        var check_box_id = "#\\/mysql_input_setup\\/mysql_data_collection_settings\\/mysql_data_collection_settings\\/mysql_local_data_collection_enabled_id";
+                        var boxes = ["hostname", "port", "username", "password", "mysql_file_monitor_enabled", "mysql_binlog_start_date"];
+                        show_hide(check_box_id, boxes, "mysql_data_collection_settings");
+                    };
+
+                    var data_collection_check_box = $("#item-\\/mysql_input_setup\\/mysql_data_collection_settings\\/mysql_data_collection_settings\\/mysql_local_data_collection_enabled");
+                    data_collection_show_hide();
+                    data_collection_check_box.on("change", data_collection_show_hide);
+
+                    // DBX settings
+                    /*$("#item-\\/mysql_input_setup\\/mysql_dbx_settings\\/mysql_dbx_settings\\/mysql_dbx_creds").addClass("splunk-components");
+                    var creds_id = "'/mysql_input_setup/mysql_dbx_settings/mysql_dbx_settings/mysql_db_creds_id'";
+                    var content = $("label[for=" + creds_id + "]").html();
+                    $("label[for=" + creds_id + "]").html(content + '<a class="external" href="../../help?location=app.mysql.dbx">Learn more</a>');
+                    */
+
+                    var format =  "<mysql_user>|<password>|<host>[:<port>][,<host>[:<port>][,...]];";
+                    format = format.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    var creds_id = "'/mysql_input_setup/mysql_dbx_settings/mysql_dbx_settings/mysql_db_creds_id'";
+                    $("label[for=" + creds_id + "]").html('Generate DB Connect data inputs for MySQL databases. DB Connect is required.<br>Use this format: ' + format + ' <a class="external" href="http://docs.splunk.com/Documentation/AddOns/latest/MySQL/Setup#Set_up_the_add-on_using_Splunk_Web">Learn more</a>');
+                    $("label[for=" + creds_id + "]").addClass("splunk-components");
+
+                    var dbx_input_show_hide = function() {
+                        var check_box_id = ("#\\/mysql_input_setup\\/mysql_dbx_settings\\/mysql_dbx_settings\\/mysql_dbx_enabled_id");
+                        var box_names = ["mysql_db_creds"];
+                        show_hide(check_box_id, box_names, "mysql_dbx_settings");
+                    };
+                    var dbx_check_box = $("#item-\\/mysql_input_setup\\/mysql_dbx_settings\\/mysql_dbx_settings\\/mysql_dbx_enabled");
+                    dbx_input_show_hide();
+                    dbx_check_box.on("change", dbx_input_show_hide);
+                });
+            });
+            </script> ]]>
+        </text>
+    </block>
+</setup>

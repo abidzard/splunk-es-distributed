@@ -1,0 +1,19 @@
+<datetime>
+<!-- [120601 8:54:21] -->
+<define name="_datetimeformat1" extract="year, month, day, hour, minute, second">
+<text>(\d{2})(\d{2})(\d{2})\s+(\d{1,2}):(\d{2}):(\d{2})</text>
+</define>
+<!-- [2012-06-01 8:54:21] -->
+<define name="_datetimeformat2" extract="year, month, day, hour, minute, second">
+<text>(\d{4})-(\d{2})-(\d{2})\s+(\d{1,2}):(\d{2}):(\d{2})</text>
+</define>
+
+<timePatterns>
+<use name="_datetimeformat1"/>
+<use name="_datetimeformat2"/>
+</timePatterns>
+<datePatterns>
+<use name="_datetimeformat1"/>
+<use name="_datetimeformat2"/>
+</datePatterns>
+</datetime>

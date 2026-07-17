@@ -1,0 +1,11 @@
+[app/install/install_source_checksum]
+version = 8.0.2.1
+modtime = 1590152882.184134000
+
+[app/install/state]
+version = 8.0.2.1
+modtime = 1590153043.830925000
+
+[app/install/is_configured]
+version = 8.0.2.1
+modtime = 1587021074.772145000
