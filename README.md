@@ -27,7 +27,6 @@ flowchart TD
 
     %% Indexing Tier
     subgraph IndexingTier ["Indexing Tier"]
-        BME("Bare Metal Envy")
         IDX1("Indexer 1")
         IDX2("Indexer 2")
         IDX3("Indexer 3")
@@ -85,7 +84,7 @@ flowchart TD
     classDef mgmt fill:#F7EE9E,stroke:#333,stroke-width:2px,color:#333;
     classDef premium fill:#FF5A00,stroke:#fff,stroke-width:2px,color:#fff;
     
-    class IDX1,IDX2,IDX3,SH1,SH2,SH3,BME splunk;
+    class IDX1,IDX2,IDX3,SH1,SH2,SH3 splunk;
     class CM,SHDep,SM,AM mgmt;
     class SOAR,UBA premium;
 ```
@@ -95,7 +94,7 @@ flowchart TD
 This architecture is hosted on a **SANGFOR VM** environment and scales across multiple functional tiers:
 
 1. **Search Tier:** 3 Clustered Search Heads (running Splunk Enterprise Security) behind a Load Balancer, managed by a dedicated Search Head Deployer.
-2. **Indexing Tier:** 3 Indexers in a cluster, managed by a Cluster Master, providing high availability (RF/SF) for ingested data. Includes a dedicated bare-metal indexer (`Bare Metal Envy`).
+2. **Indexing Tier:** 3 Indexers in a cluster, managed by a Cluster Master, providing high availability (RF/SF) for ingested data.
 3. **Forwarding Tier:** 3 Heavy Forwarders (HFs) handling data parsing, masking, and routing (via Auto Load Balancing) to the Indexer Tier.
 4. **Security Intelligence:** Integrated tightly with **Splunk SOAR** (Security Orchestration, Automation, and Response) and **Splunk UBA** (User Behavior Analytics).
 5. **Management Tier:** Centralized management via License Master, Monitoring Console, and Agent Management.
